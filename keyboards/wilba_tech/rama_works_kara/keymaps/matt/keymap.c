@@ -11,6 +11,7 @@
 
 #include QMK_KEYBOARD_H
 #include "keyboards/wilba_tech/wt_rgb_backlight.h"
+#include "layer_report.h"
 
 enum layers {
     _BASE,
@@ -32,6 +33,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             return false;
     }
     return true;
+}
+
+// Layer Overlay: reports "LAYER <highest> <state>" on the QMK console when the active layers change.
+void housekeeping_task_user(void) {
+    layer_report_task();
 }
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
